@@ -1,0 +1,28 @@
+{
+    "name": "showrom/backend",
+    "type": "project",
+    "description": "Showroom Multi-tenant Backend",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0",
+        "filament/filament": "^3.2",
+        "laravel/sanctum": "^4.0"
+    },
+    "require-dev": {
+        "laravel/sail": "^1.26"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ]
+    },
+    "minimum-stability": "stable"
+}
